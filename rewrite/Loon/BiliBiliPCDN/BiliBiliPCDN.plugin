@@ -1,0 +1,8 @@
+#!name= BiliBili P2P Tracker Block
+#!desc= 拒绝 B 站 P2P tracker 接口请求，需要启用重写及 MITM。
+
+[Rewrite]
+request if ${url} ~= /^https?:\/\/[^\/]+\/bilibili\.p2p\.b3\.tracker\.v1\./ then reject(403)
+
+[MITM]
+hostname = *.solseed.cn
